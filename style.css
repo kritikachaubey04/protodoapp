@@ -1,0 +1,92 @@
+:root {
+    --primary: #6c5ce7;
+    --bg-gradient: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+    --glass-bg: rgba(255, 255, 255, 0.2);
+    --text-color: #2d3436;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-gradient);
+}
+
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+header h1 { color: white; margin-bottom: 5px; }
+header p { color: #f0f0f0; font-size: 0.9rem; margin-bottom: 20px; }
+
+.input-section { display: flex; gap: 10px; margin-bottom: 20px; }
+
+input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+#add-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#add-btn:hover { transform: scale(1.05); background: #5849c4; }
+
+.filter-wrapper {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.filter-btn.active { background: rgba(255, 255, 255, 0.3); font-weight: bold; }
+
+ul { list-style: none; }
+
+.todo-item {
+    background: white;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.todo-item.completed { opacity: 0.6; text-decoration: line-through; }
+
+.actions i { cursor: pointer; margin-left: 10px; transition: 0.2s; }
+.fa-check { color: #2ecc71; }
+.fa-trash { color: #ff7675; }
